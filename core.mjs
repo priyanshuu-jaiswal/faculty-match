@@ -1,0 +1,188 @@
+export function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"' && cell.length === 0) quoted = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some(value => value.trim() !== '')) rows.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  if (quoted) throw new Error('CSV contains an unclosed quoted field.');
+  row.push(cell);
+  if (row.some(value => value.trim() !== '')) rows.push(row);
+  if (!rows.length) throw new Error('The CSV file is empty.');
+  const headers = rows.shift().map(value => value.trim().replace(/^\uFEFF/, '').toLowerCase());
+  if (new Set(headers).size !== headers.length) throw new Error('The CSV has duplicate column names.');
+  const records = rows.map((values, index) => {
+    if (values.length !== headers.length) throw new Error(`Row ${index + 2} has ${values.length} values; expected ${headers.length}.`);
+    return Object.fromEntries(headers.map((header, i) => [header, values[i].trim()]));
+  });
+  Object.defineProperty(records, 'headers', {value:headers});
+  return records;
+}
+
+export function validateInputs(students, faculty, volunteers) {
+  if (!students.length) throw new Error('Add at least one student.');
+  if (!faculty.length) throw new Error('Add at least one faculty member.');
+  const unique = (records, key, label) => {
+    const ids = records.map(record => record[key]);
+    if (ids.some(value => !value)) throw new Error(`${label} records need a non-empty ${key.replace('_', ' ')}.`);
+    if (new Set(ids).size !== ids.length) throw new Error(`${label} IDs must be unique.`);
+  };
+  unique(students, 'usn', 'Student');
+  unique(faculty, 'id', 'Faculty');
+  unique(volunteers, 'usn', 'Volunteer');
+  students.forEach((student, i) => {
+    const cgpa = Number(student.cgpa);
+    if (!student.name) throw new Error(`Student row ${i + 1} needs a name.`);
+    if (!student.section) throw new Error(`Student row ${i + 1} needs a section.`);
+    if (String(student.cgpa).trim() === '' || !Number.isFinite(cgpa) || cgpa < 0 || cgpa > 10) throw new Error(`Student ${student.usn} needs a CGPA from 0 to 10.`);
+    student.cgpa = cgpa;
+  });
+  faculty.forEach((person, i) => {
+    const capacity = Number(person.capacity);
+    if (!person.name) throw new Error(`Faculty row ${i + 1} needs a name.`);
+    if (!person.subject) throw new Error(`Faculty row ${i + 1} needs a subject.`);
+    if (String(person.capacity).trim() === '' || !Number.isInteger(capacity) || capacity < 0) throw new Error(`Faculty ${person.id} needs a whole-number capacity of 0 or more.`);
+    person.capacity = capacity;
+  });
+  const studentIds = new Set(students.map(student => student.usn));
+  volunteers.forEach((volunteer, i) => {
+    if (!volunteer.name) throw new Error(`Volunteer row ${i + 1} needs a name.`);
+    if (!studentIds.has(volunteer.usn)) throw new Error(`Volunteer USN ${volunteer.usn} does not appear in the student file.`);
+  });
+}
+
+const byId = (a, b) => a.usn.localeCompare(b.usn, undefined, {numeric:true, sensitivity:'base'});
+function rankByCgpa(a, b) { return b.cgpa - a.cgpa || byId(a, b); }
+
+export function calculate(students, faculty, volunteers, settings) {
+  validateInputs(students, faculty, volunteers);
+  const excludeCount = Number(settings.excludeCount);
+  const targetCount = Number(settings.targetCount);
+  if (!Number.isInteger(excludeCount) || excludeCount < 0) throw new Error('Top N must be a whole number of 0 or more.');
+  if (!Number.isInteger(targetCount) || targetCount < 0) throw new Error('M must be a whole number of 0 or more.');
+  if (!['include', 'exact'].includes(settings.tieMode)) throw new Error('Choose how to handle CGPA ties.');
+
+  const ranked = [...students].sort(rankByCgpa);
+  const volunteerIds = new Set(volunteers.map(volunteer => volunteer.usn));
+  const cutoff = excludeCount > 0 ? ranked[Math.min(excludeCount, ranked.length) - 1]?.cgpa : undefined;
+  const excluded = excludeCount === 0 ? [] : ranked.filter((student, index) =>
+    index < excludeCount || (settings.tieMode === 'include' && student.cgpa === cutoff)
+  ).map(student => ({...student, volunteer:volunteerIds.has(student.usn), reason:`Excluded from participation: top ${excludeCount} department-wide by CGPA${settings.tieMode === 'include' && student.cgpa === cutoff && ranked.indexOf(student) >= excludeCount ? ', tied at the cutoff' : ''}.`}));
+  const excludedIds = new Set(excluded.map(student => student.usn));
+  const eligible = students.filter(student => !excludedIds.has(student.usn));
+  const availableVolunteers = eligible.filter(student => volunteerIds.has(student.usn)).sort(rankByCgpa);
+  if (availableVolunteers.length > targetCount) throw new Error(`There are ${availableVolunteers.length} eligible volunteers but M is ${targetCount}. Increase M or reduce the volunteer list.`);
+  if (eligible.length < targetCount) throw new Error(`M is ${targetCount}, but only ${eligible.length} students remain after excluding the top N.`);
+  const capacityTotal = faculty.reduce((total, person) => total + person.capacity, 0);
+  if (capacityTotal < targetCount) throw new Error(`Faculty capacity totals ${capacityTotal}, which is less than M (${targetCount}).`);
+
+  const selectedIds = new Set(availableVolunteers.map(student => student.usn));
+  const selected = [...availableVolunteers];
+  const remainingPlaces = targetCount - selected.length;
+  const highestRankedOthers = eligible.filter(student => !selectedIds.has(student.usn)).sort(rankByCgpa).slice(0, remainingPlaces);
+  selected.push(...highestRankedOthers);
+  const selectedSorted = selected.sort(rankByCgpa).map(student => ({
+    ...student,
+    volunteer: volunteerIds.has(student.usn),
+    selection_reason: volunteerIds.has(student.usn) ? 'Selected first from the volunteer file.' : 'Selected by CGPA after volunteer priority.'
+  }));
+
+  const groups = faculty.map(person => ({faculty:person, students:[], sections:{}, cgpaTotal:0}));
+  const addStudent = (group, student) => {
+    group.students.push(student);
+    group.sections[student.section] = (group.sections[student.section] || 0) + 1;
+    group.cgpaTotal += student.cgpa;
+  };
+  const availableGroups = () => groups.filter(group => group.students.length < group.faculty.capacity);
+
+  if (settings.allocationMode === 'keep_sections' && selectedSorted.length) {
+    const buckets = [...new Set(selectedSorted.map(student => student.section))].sort().map(section => ({
+      section,
+      students:selectedSorted.filter(student => student.section === section),
+      facultyGroups:[]
+    })).sort((a,b) => b.students.length - a.students.length || a.section.localeCompare(b.section));
+    if (groups.length < buckets.length) throw new Error(`Keep sections together needs at least one faculty member for each of the ${buckets.length} selected sections.`);
+    const unassignedGroups = [...groups].sort((a,b) => b.faculty.capacity - a.faculty.capacity || a.faculty.id.localeCompare(b.faculty.id));
+    for (const bucket of buckets) bucket.facultyGroups.push(unassignedGroups.shift());
+    const sectionCapacity = bucket => bucket.facultyGroups.reduce((sum, group) => sum + group.faculty.capacity, 0);
+    while (buckets.some(bucket => sectionCapacity(bucket) < bucket.students.length)) {
+      const needing = buckets.filter(bucket => sectionCapacity(bucket) < bucket.students.length)
+        .sort((a,b) => (b.students.length - sectionCapacity(b)) - (a.students.length - sectionCapacity(a)) || b.students.length / Math.max(1, sectionCapacity(b)) - a.students.length / Math.max(1, sectionCapacity(a)) || a.section.localeCompare(b.section));
+      const bucket = needing[0];
+      const nextGroup = unassignedGroups.shift();
+      if (!nextGroup) throw new Error(`Faculty capacity cannot cover the selected students while keeping sections together (section ${bucket.section} needs ${bucket.students.length} places).`);
+      bucket.facultyGroups.push(nextGroup);
+    }
+    while (unassignedGroups.length) {
+      const bucket = buckets.filter(item => item.facultyGroups.length < item.students.length)
+        .sort((a,b) => b.students.length / a.facultyGroups.length - a.students.length / b.facultyGroups.length || a.section.localeCompare(b.section))[0];
+      if (!bucket) break;
+      bucket.facultyGroups.push(unassignedGroups.shift());
+    }
+    for (const bucket of buckets) {
+      bucket.facultyGroups.forEach(group => { group.section = bucket.section; });
+      for (const student of bucket.students) {
+        const target = bucket.facultyGroups.filter(group => group.students.length < group.faculty.capacity)
+          .sort((a,b) => a.students.length - b.students.length || a.faculty.id.localeCompare(b.faculty.id))[0];
+        if (!target) throw new Error(`Faculty capacity cannot cover the selected students in section ${bucket.section}.`);
+        addStudent(target, student);
+      }
+    }
+  } else {
+    for (const student of selectedSorted) {
+      const candidates = availableGroups();
+      if (!candidates.length) throw new Error('Faculty capacity was reached before all M students could be assigned.');
+      candidates.sort((a,b) => {
+        if (settings.allocationMode === 'equal') return a.students.length - b.students.length || a.faculty.id.localeCompare(b.faculty.id);
+        if (settings.allocationMode === 'section') return (a.sections[student.section] || 0) - (b.sections[student.section] || 0) || a.students.length - b.students.length || a.faculty.id.localeCompare(b.faculty.id);
+        if (settings.allocationMode === 'cgpa') return a.cgpaTotal - b.cgpaTotal || a.students.length - b.students.length || a.faculty.id.localeCompare(b.faculty.id);
+        throw new Error('Choose a valid faculty allocation method.');
+      });
+      addStudent(candidates[0], student);
+    }
+  }
+
+  const assignments = groups.flatMap(group => group.students.map(student => ({
+    ...student,
+    faculty_id:group.faculty.id,
+    faculty_name:group.faculty.name,
+    faculty_subject:group.faculty.subject,
+    faculty_capacity:group.faculty.capacity,
+    allocation_reason:settings.allocationMode === 'equal' ? 'Assigned to the currently smallest group.' : settings.allocationMode === 'section' ? `Assigned to balance section ${student.section} representation.` : settings.allocationMode === 'cgpa' ? 'Assigned to the group with the lowest cumulative CGPA.' : `Assigned to a faculty group reserved for section ${student.section}.`,
+    reason:`${student.selection_reason} ${settings.allocationMode === 'equal' ? 'Assigned to the currently smallest group.' : settings.allocationMode === 'section' ? `Assigned to balance section ${student.section} representation.` : settings.allocationMode === 'cgpa' ? 'Assigned to the group with the lowest cumulative CGPA.' : `Assigned to a faculty group reserved for section ${student.section}.`}`
+  })));
+  const notSelected = eligible.filter(student => !selectedIds.has(student.usn) && !highestRankedOthers.some(chosen => chosen.usn === student.usn)).map(student => ({
+    ...student,
+    volunteer:volunteerIds.has(student.usn),
+    reason:`Not selected: the ${targetCount} available assignment places went to volunteers first, then to students with higher CGPA.`
+  }));
+  const groupsResult = groups.map(group => ({
+    faculty_id:group.faculty.id,
+    faculty_name:group.faculty.name,
+    faculty_subject:group.faculty.subject,
+    capacity:group.faculty.capacity,
+    section:group.section || null,
+    count:group.students.length,
+    averageCgpa:group.students.length ? group.cgpaTotal / group.students.length : null
+  }));
+  return {assignments, excluded, notSelected, groups:groupsResult, targetCount, volunteerCount:availableVolunteers.length, capacityTotal};
+}
+
+export function toCsv(result) {
+  const rows = [['status','name','usn','cgpa','section','volunteer','faculty_name','faculty_id','subject','faculty_capacity','reason']];
+  result.assignments.forEach(s => rows.push(['assigned',s.name,s.usn,s.cgpa,s.section,s.volunteer?'yes':'no',s.faculty_name,s.faculty_id,s.faculty_subject,s.faculty_capacity,s.reason]));
+  result.excluded.forEach(s => rows.push(['excluded',s.name,s.usn,s.cgpa,s.section,s.volunteer?'yes':'no','','','','',s.reason]));
+  result.notSelected.forEach(s => rows.push(['not_selected',s.name,s.usn,s.cgpa,s.section,s.volunteer?'yes':'no','','','','',s.reason]));
+  return rows.map(row => row.map(value => `"${String(value ?? '').replaceAll('"','""')}"`).join(',')).join('\r\n');
+}

@@ -13,6 +13,16 @@
 .results-card{scroll-margin-top:15px}
 @media(max-width:720px){.review-tools{justify-content:flex-start;width:100%}.sort-control{margin-left:auto}.table-wrap{max-height:52vh}}
 
+/* Three required inputs: roster, faculty capacities, and volunteers. */
+.upload-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.upload-box{min-width:0}
+.upload-text small{white-space:normal;line-height:1.35}
+.volunteer-symbol{background:#edf4f8;color:#557f99}
+.status-pill.not-selected{background:#f0f2f3;color:#71808a}
+:root[data-theme="dark"] .volunteer-symbol{background:#1c2c40;color:#9abde7}
+:root[data-theme="dark"] .status-pill.not-selected{background:#252e39;color:#a2adba}
+@media(max-width:720px){.upload-grid{grid-template-columns:1fr}}
+
 
 :root[data-theme="dark"]{color-scheme:dark;--ink:#e7edf3;--muted:#a2adba;--line:#252e39;--canvas:#080b10;--surface:#10151c;--surface-raised:#151c25;--accent:#9abde7;--accent-soft:#1c2c40}
 :root[data-theme="dark"] body{background:var(--canvas);color:var(--ink)}

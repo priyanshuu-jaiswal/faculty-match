@@ -1,51 +1,19 @@
-# Faculty Match
+# Faculty Match allocation workbench
 
-Faculty Match is a lightweight, browser-based tool for preparing student-to-faculty allocations from CSV files. It is a static site: there is no sign-in or server-side processing.
+This is a no-sign-in, CSV-in/CSV-out app. Open `index.html` directly in a modern browser; it is packaged to work from a `file://` URL without a local server. It reads selected CSV files in the browser, previews a deterministic allocation, and downloads a new CSV. The app code does not send CSV contents to a server or save them between sessions. If you edit `app.mjs` or `core.mjs`, run `node build-file-site.mjs` to refresh the browser bundle `app.js`.
 
-## Use the site
+Student CSV headers: `name,usn,cgpa,section` (CGPA must be from 0 to 10). Faculty CSV headers: `name,id,subject,capacity` (capacity must be a whole number of 0 or more). Volunteer CSV headers: `name,usn`; volunteer USNs must match the student file. Additional columns are ignored. Files are limited to 5 MB each. The sample CSVs are fictional synthetic records, not real student or faculty data. `students.csv` has 210 students, `faculty.csv` has three faculty members with capacities 40, 30, and 30, and `volunteers.csv` contains 30 sample volunteers.
 
-Open `index.html` in a modern browser, or deploy this repository to Netlify. Upload one student CSV and one faculty CSV, choose the exclusion and allocation rules, review the preview, then export the result as CSV.
+The selection flow first excludes the top N department-wide by CGPA (with configurable exact-count or include-all-ties behavior). It then selects up to M eligible volunteers first and fills the remaining places with the highest-CGPA eligible students. The selected M are distributed among faculty without exceeding each faculty member's capacity. If the volunteer count is greater than M, eligible student count is below M, or faculty capacity totals less than M, the app reports an error instead of silently changing M.
 
-The files are read and processed in the browser. They are not sent to a Faculty Match server. Avoid using a shared or public computer for student records, and close the page when finished.
+For the calculation-core checks, run `node --test core.test.mjs` from this folder. No third-party package is required.
 
-## CSV formats
+This prototype does not parse CVs, save run history, support manual reassignment, or create `.xlsx` workbooks. Teachers download and manage their own CSV files; there is no shared database. See `implementation-plan.md` for milestones and operating limitations.
 
-Save files as UTF-8 CSV with a header row. Header names are case-insensitive; the required names are:
-
-**Students**
-
-```csv
-name,usn,cgpa,section
-Ananya Rao,1AB23IS001,9.2,A
-```
-
-**Faculty**
-
-```csv
-name,id,subject
-Dr Meera Nair,F001,Data Structures
-```
-
-Student USNs and faculty IDs must be present and unique. Student CGPA must be between 0 and 10. Names, sections, and subjects must not be blank. Each file is limited to 5 MB.
-
-## Available rules
-
-- Exclude the top N students department-wide, top N within each section, or a top department-wide percentage, ranked by CGPA.
-- At a CGPA cutoff, either include all tied students or keep the exact requested count.
-- Allocate remaining students with equal group sizes, section balancing, CGPA balancing, or by keeping sections together.
-- Allocation is deterministic for the same input rows and settings, with faculty ID used to break allocation ties.
-- Export assigned and excluded students with their allocation or exclusion reason.
-
-The current prototype does not extract data from CVs, edit parsed records, manually reassign students, or save an audit history. It has no user accounts or shared database.
+Faculty allocation includes equal group sizes, section balancing, CGPA balancing, and keeping each faculty group within one section. In the last mode, a section can be split among multiple faculty, but faculty groups do not mix sections; there must be at least one faculty member for each selected section, and their combined capacities must cover that section's selected students. The appearance control now has one day mode and one darker charcoal night mode.
 
 ## Deploy to Netlify
 
-This is a static site with no build step. Connect the GitHub repository to Netlify and use the repository root (`.`) as the publish directory. The included `netlify.toml` provides that setting. Every push to the connected branch can trigger a new deploy.
+The `Faculty Match/` folder is a ready-to-drop static site package containing only `index.html`, `styles.css`, and `app.js`. It excludes the sample CSVs. Open [Netlify Drop](https://app.netlify.com/drop), sign in to your Netlify account if you want to manage the deployment there, and drag the whole `Faculty Match/` folder into the drop area. No build command is needed because the app is already packaged. Check the generated `.netlify.app` URL with synthetic CSVs before sharing it.
 
-## Project files
-
-- `index.html` — page structure and controls
-- `styles.css` — responsive day and night themes
-- `app.js` — CSV validation, allocation logic, preview, and export
-- `netlify.toml` — static Netlify publish settings
-
+To refresh the package after changing the source, run `node build-file-site.mjs && cp index.html styles.css app.js "Faculty Match/"`. Then redeploy the updated folder. Anyone with the site URL can open the tool; teachers do not need Netlify accounts.
