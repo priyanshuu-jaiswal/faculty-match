@@ -19,6 +19,8 @@
 .upload-text small{white-space:normal;line-height:1.35}
 .volunteer-symbol{background:#edf4f8;color:#557f99}
 .status-pill.not-selected{background:#f0f2f3;color:#71808a}
+.input-suffix select{height:100%;max-width:100px;border:0;border-left:1px solid #e4e9e5;background:#f7f9f7;color:#66736c;padding:0 7px;font:9px var(--body);cursor:pointer}
+:root[data-theme="dark"] .input-suffix select{background:var(--surface-raised);border-color:var(--line);color:var(--ink)}
 :root[data-theme="dark"] .volunteer-symbol{background:#1c2c40;color:#9abde7}
 :root[data-theme="dark"] .status-pill.not-selected{background:#252e39;color:#a2adba}
 @media(max-width:720px){.upload-grid{grid-template-columns:1fr}}

@@ -1,211 +1,211 @@
-name,usn,cgpa,section
-Aarav Acharya,1FM26IS001,5.00,A
-Aditi Acharya,1FM26IS002,6.85,B
-Aditya Acharya,1FM26IS003,8.70,C
-Ananya Acharya,1FM26IS004,5.50,A
-Arjun Acharya,1FM26IS005,7.35,B
-Bhavana Acharya,1FM26IS006,9.20,C
-Charan Acharya,1FM26IS007,6.00,A
-Deepa Acharya,1FM26IS008,7.85,B
-Diya Acharya,1FM26IS009,9.70,C
-Ishaan Acharya,1FM26IS010,6.50,A
-Kavya Acharya,1FM26IS011,8.35,B
-Kiran Acharya,1FM26IS012,5.15,C
-Meera Acharya,1FM26IS013,7.00,A
-Nandini Acharya,1FM26IS014,8.85,B
-Nikhil Acharya,1FM26IS015,5.65,C
-Pooja Acharya,1FM26IS016,7.50,A
-Rahul Acharya,1FM26IS017,9.35,B
-Riya Acharya,1FM26IS018,6.15,C
-Sanjay Acharya,1FM26IS019,8.00,A
-Sneha Acharya,1FM26IS020,9.85,B
-Tanvi Acharya,1FM26IS021,6.65,C
-Varun Acharya,1FM26IS022,8.50,A
-Vikram Acharya,1FM26IS023,5.30,B
-Neha Acharya,1FM26IS024,7.15,C
-Rohan Acharya,1FM26IS025,9.00,A
-Ira Acharya,1FM26IS026,5.80,B
-Manav Acharya,1FM26IS027,7.65,C
-Priya Acharya,1FM26IS028,9.50,A
-Siddharth Acharya,1FM26IS029,6.30,B
-Anika Acharya,1FM26IS030,8.15,C
-Aarav Bhat,1FM26IS031,10.00,A
-Aditi Bhat,1FM26IS032,6.80,B
-Aditya Bhat,1FM26IS033,8.65,C
-Ananya Bhat,1FM26IS034,5.45,A
-Arjun Bhat,1FM26IS035,7.30,B
-Bhavana Bhat,1FM26IS036,9.15,C
-Charan Bhat,1FM26IS037,5.95,A
-Deepa Bhat,1FM26IS038,7.80,B
-Diya Bhat,1FM26IS039,9.65,C
-Ishaan Bhat,1FM26IS040,6.45,A
-Kavya Bhat,1FM26IS041,8.30,B
-Kiran Bhat,1FM26IS042,5.10,C
-Meera Bhat,1FM26IS043,6.95,A
-Nandini Bhat,1FM26IS044,8.80,B
-Nikhil Bhat,1FM26IS045,5.60,C
-Pooja Bhat,1FM26IS046,7.45,A
-Rahul Bhat,1FM26IS047,9.30,B
-Riya Bhat,1FM26IS048,6.10,C
-Sanjay Bhat,1FM26IS049,7.95,A
-Sneha Bhat,1FM26IS050,9.80,B
-Tanvi Bhat,1FM26IS051,6.60,C
-Varun Bhat,1FM26IS052,8.45,A
-Vikram Bhat,1FM26IS053,5.25,B
-Neha Bhat,1FM26IS054,7.10,C
-Rohan Bhat,1FM26IS055,8.95,A
-Ira Bhat,1FM26IS056,5.75,B
-Manav Bhat,1FM26IS057,7.60,C
-Priya Bhat,1FM26IS058,9.45,A
-Siddharth Bhat,1FM26IS059,6.25,B
-Anika Bhat,1FM26IS060,8.10,C
-Aarav Desai,1FM26IS061,9.95,A
-Aditi Desai,1FM26IS062,6.75,B
-Aditya Desai,1FM26IS063,8.60,C
-Ananya Desai,1FM26IS064,5.40,A
-Arjun Desai,1FM26IS065,7.25,B
-Bhavana Desai,1FM26IS066,9.10,C
-Charan Desai,1FM26IS067,5.90,A
-Deepa Desai,1FM26IS068,7.75,B
-Diya Desai,1FM26IS069,9.60,C
-Ishaan Desai,1FM26IS070,6.40,A
-Kavya Desai,1FM26IS071,8.25,B
-Kiran Desai,1FM26IS072,5.05,C
-Meera Desai,1FM26IS073,6.90,A
-Nandini Desai,1FM26IS074,8.75,B
-Nikhil Desai,1FM26IS075,5.55,C
-Pooja Desai,1FM26IS076,7.40,A
-Rahul Desai,1FM26IS077,9.25,B
-Riya Desai,1FM26IS078,6.05,C
-Sanjay Desai,1FM26IS079,7.90,A
-Sneha Desai,1FM26IS080,9.75,B
-Tanvi Desai,1FM26IS081,6.55,C
-Varun Desai,1FM26IS082,8.40,A
-Vikram Desai,1FM26IS083,5.20,B
-Neha Desai,1FM26IS084,7.05,C
-Rohan Desai,1FM26IS085,8.90,A
-Ira Desai,1FM26IS086,5.70,B
-Manav Desai,1FM26IS087,7.55,C
-Priya Desai,1FM26IS088,9.40,A
-Siddharth Desai,1FM26IS089,6.20,B
-Anika Desai,1FM26IS090,8.05,C
-Aarav Gowda,1FM26IS091,9.90,A
-Aditi Gowda,1FM26IS092,6.70,B
-Aditya Gowda,1FM26IS093,8.55,C
-Ananya Gowda,1FM26IS094,5.35,A
-Arjun Gowda,1FM26IS095,7.20,B
-Bhavana Gowda,1FM26IS096,9.05,C
-Charan Gowda,1FM26IS097,5.85,A
-Deepa Gowda,1FM26IS098,7.70,B
-Diya Gowda,1FM26IS099,9.55,C
-Ishaan Gowda,1FM26IS100,6.35,A
-Kavya Gowda,1FM26IS101,8.20,B
-Kiran Gowda,1FM26IS102,5.00,C
-Meera Gowda,1FM26IS103,6.85,A
-Nandini Gowda,1FM26IS104,8.70,B
-Nikhil Gowda,1FM26IS105,5.50,C
-Pooja Gowda,1FM26IS106,7.35,A
-Rahul Gowda,1FM26IS107,9.20,B
-Riya Gowda,1FM26IS108,6.00,C
-Sanjay Gowda,1FM26IS109,7.85,A
-Sneha Gowda,1FM26IS110,9.70,B
-Tanvi Gowda,1FM26IS111,6.50,C
-Varun Gowda,1FM26IS112,8.35,A
-Vikram Gowda,1FM26IS113,5.15,B
-Neha Gowda,1FM26IS114,7.00,C
-Rohan Gowda,1FM26IS115,8.85,A
-Ira Gowda,1FM26IS116,5.65,B
-Manav Gowda,1FM26IS117,7.50,C
-Priya Gowda,1FM26IS118,9.35,A
-Siddharth Gowda,1FM26IS119,6.15,B
-Anika Gowda,1FM26IS120,8.00,C
-Aarav Hegde,1FM26IS121,9.85,A
-Aditi Hegde,1FM26IS122,6.65,B
-Aditya Hegde,1FM26IS123,8.50,C
-Ananya Hegde,1FM26IS124,5.30,A
-Arjun Hegde,1FM26IS125,7.15,B
-Bhavana Hegde,1FM26IS126,9.00,C
-Charan Hegde,1FM26IS127,5.80,A
-Deepa Hegde,1FM26IS128,7.65,B
-Diya Hegde,1FM26IS129,9.50,C
-Ishaan Hegde,1FM26IS130,6.30,A
-Kavya Hegde,1FM26IS131,8.15,B
-Kiran Hegde,1FM26IS132,10.00,C
-Meera Hegde,1FM26IS133,6.80,A
-Nandini Hegde,1FM26IS134,8.65,B
-Nikhil Hegde,1FM26IS135,5.45,C
-Pooja Hegde,1FM26IS136,7.30,A
-Rahul Hegde,1FM26IS137,9.15,B
-Riya Hegde,1FM26IS138,5.95,C
-Sanjay Hegde,1FM26IS139,7.80,A
-Sneha Hegde,1FM26IS140,9.65,B
-Tanvi Hegde,1FM26IS141,6.45,C
-Varun Hegde,1FM26IS142,8.30,A
-Vikram Hegde,1FM26IS143,5.10,B
-Neha Hegde,1FM26IS144,6.95,C
-Rohan Hegde,1FM26IS145,8.80,A
-Ira Hegde,1FM26IS146,5.60,B
-Manav Hegde,1FM26IS147,7.45,C
-Priya Hegde,1FM26IS148,9.30,A
-Siddharth Hegde,1FM26IS149,6.10,B
-Anika Hegde,1FM26IS150,7.95,C
-Aarav Jain,1FM26IS151,9.80,A
-Aditi Jain,1FM26IS152,6.60,B
-Aditya Jain,1FM26IS153,8.45,C
-Ananya Jain,1FM26IS154,5.25,A
-Arjun Jain,1FM26IS155,7.10,B
-Bhavana Jain,1FM26IS156,8.95,C
-Charan Jain,1FM26IS157,5.75,A
-Deepa Jain,1FM26IS158,7.60,B
-Diya Jain,1FM26IS159,9.45,C
-Ishaan Jain,1FM26IS160,6.25,A
-Kavya Jain,1FM26IS161,8.10,B
-Kiran Jain,1FM26IS162,9.95,C
-Meera Jain,1FM26IS163,6.75,A
-Nandini Jain,1FM26IS164,8.60,B
-Nikhil Jain,1FM26IS165,5.40,C
-Pooja Jain,1FM26IS166,7.25,A
-Rahul Jain,1FM26IS167,9.10,B
-Riya Jain,1FM26IS168,5.90,C
-Sanjay Jain,1FM26IS169,7.75,A
-Sneha Jain,1FM26IS170,9.60,B
-Tanvi Jain,1FM26IS171,6.40,C
-Varun Jain,1FM26IS172,8.25,A
-Vikram Jain,1FM26IS173,5.05,B
-Neha Jain,1FM26IS174,6.90,C
-Rohan Jain,1FM26IS175,8.75,A
-Ira Jain,1FM26IS176,5.55,B
-Manav Jain,1FM26IS177,7.40,C
-Priya Jain,1FM26IS178,9.25,A
-Siddharth Jain,1FM26IS179,6.05,B
-Anika Jain,1FM26IS180,7.90,C
-Aarav Kamath,1FM26IS181,9.75,A
-Aditi Kamath,1FM26IS182,6.55,B
-Aditya Kamath,1FM26IS183,8.40,C
-Ananya Kamath,1FM26IS184,5.20,A
-Arjun Kamath,1FM26IS185,7.05,B
-Bhavana Kamath,1FM26IS186,8.90,C
-Charan Kamath,1FM26IS187,5.70,A
-Deepa Kamath,1FM26IS188,7.55,B
-Diya Kamath,1FM26IS189,9.40,C
-Ishaan Kamath,1FM26IS190,6.20,A
-Kavya Kamath,1FM26IS191,8.05,B
-Kiran Kamath,1FM26IS192,9.90,C
-Meera Kamath,1FM26IS193,6.70,A
-Nandini Kamath,1FM26IS194,8.55,B
-Nikhil Kamath,1FM26IS195,5.35,C
-Pooja Kamath,1FM26IS196,7.20,A
-Rahul Kamath,1FM26IS197,9.05,B
-Riya Kamath,1FM26IS198,5.85,C
-Sanjay Kamath,1FM26IS199,7.70,A
-Sneha Kamath,1FM26IS200,9.55,B
-Tanvi Kamath,1FM26IS201,6.35,C
-Varun Kamath,1FM26IS202,8.20,A
-Vikram Kamath,1FM26IS203,5.00,B
-Neha Kamath,1FM26IS204,6.85,C
-Rohan Kamath,1FM26IS205,8.70,A
-Ira Kamath,1FM26IS206,5.50,B
-Manav Kamath,1FM26IS207,7.35,C
-Priya Kamath,1FM26IS208,9.20,A
-Siddharth Kamath,1FM26IS209,6.00,B
-Anika Kamath,1FM26IS210,7.85,C
+name,usn,section,email_id,cgpa,mentor_name,placement_mentor_name,phone_number
+Aarav Acharya,1FM26IS001,A,student001@example.com,5.00,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00001
+Aditi Acharya,1FM26IS002,B,student002@example.com,6.85,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00002
+Aditya Acharya,1FM26IS003,C,student003@example.com,8.70,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00003
+Ananya Acharya,1FM26IS004,A,student004@example.com,5.50,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00004
+Arjun Acharya,1FM26IS005,B,student005@example.com,7.35,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00005
+Bhavana Acharya,1FM26IS006,C,student006@example.com,9.20,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00006
+Charan Acharya,1FM26IS007,A,student007@example.com,6.00,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00007
+Deepa Acharya,1FM26IS008,B,student008@example.com,7.85,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00008
+Diya Acharya,1FM26IS009,C,student009@example.com,9.70,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00009
+Ishaan Acharya,1FM26IS010,A,student010@example.com,6.50,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00010
+Kavya Acharya,1FM26IS011,B,student011@example.com,8.35,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00011
+Kiran Acharya,1FM26IS012,C,student012@example.com,5.15,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00012
+Meera Acharya,1FM26IS013,A,student013@example.com,7.00,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00013
+Nandini Acharya,1FM26IS014,B,student014@example.com,8.85,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00014
+Nikhil Acharya,1FM26IS015,C,student015@example.com,5.65,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00015
+Pooja Acharya,1FM26IS016,A,student016@example.com,7.50,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00016
+Rahul Acharya,1FM26IS017,B,student017@example.com,9.35,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00017
+Riya Acharya,1FM26IS018,C,student018@example.com,6.15,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00018
+Sanjay Acharya,1FM26IS019,A,student019@example.com,8.00,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00019
+Sneha Acharya,1FM26IS020,B,student020@example.com,9.85,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00020
+Tanvi Acharya,1FM26IS021,C,student021@example.com,6.65,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00021
+Varun Acharya,1FM26IS022,A,student022@example.com,8.50,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00022
+Vikram Acharya,1FM26IS023,B,student023@example.com,5.30,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00023
+Neha Acharya,1FM26IS024,C,student024@example.com,7.15,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00024
+Rohan Acharya,1FM26IS025,A,student025@example.com,9.00,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00025
+Ira Acharya,1FM26IS026,B,student026@example.com,5.80,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00026
+Manav Acharya,1FM26IS027,C,student027@example.com,7.65,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00027
+Priya Acharya,1FM26IS028,A,student028@example.com,9.50,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00028
+Siddharth Acharya,1FM26IS029,B,student029@example.com,6.30,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00029
+Anika Acharya,1FM26IS030,C,student030@example.com,8.15,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00030
+Aarav Bhat,1FM26IS031,A,student031@example.com,10.00,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00031
+Aditi Bhat,1FM26IS032,B,student032@example.com,6.80,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00032
+Aditya Bhat,1FM26IS033,C,student033@example.com,8.65,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00033
+Ananya Bhat,1FM26IS034,A,student034@example.com,5.45,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00034
+Arjun Bhat,1FM26IS035,B,student035@example.com,7.30,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00035
+Bhavana Bhat,1FM26IS036,C,student036@example.com,9.15,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00036
+Charan Bhat,1FM26IS037,A,student037@example.com,5.95,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00037
+Deepa Bhat,1FM26IS038,B,student038@example.com,7.80,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00038
+Diya Bhat,1FM26IS039,C,student039@example.com,9.65,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00039
+Ishaan Bhat,1FM26IS040,A,student040@example.com,6.45,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00040
+Kavya Bhat,1FM26IS041,B,student041@example.com,8.30,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00041
+Kiran Bhat,1FM26IS042,C,student042@example.com,5.10,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00042
+Meera Bhat,1FM26IS043,A,student043@example.com,6.95,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00043
+Nandini Bhat,1FM26IS044,B,student044@example.com,8.80,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00044
+Nikhil Bhat,1FM26IS045,C,student045@example.com,5.60,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00045
+Pooja Bhat,1FM26IS046,A,student046@example.com,7.45,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00046
+Rahul Bhat,1FM26IS047,B,student047@example.com,9.30,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00047
+Riya Bhat,1FM26IS048,C,student048@example.com,6.10,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00048
+Sanjay Bhat,1FM26IS049,A,student049@example.com,7.95,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00049
+Sneha Bhat,1FM26IS050,B,student050@example.com,9.80,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00050
+Tanvi Bhat,1FM26IS051,C,student051@example.com,6.60,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00051
+Varun Bhat,1FM26IS052,A,student052@example.com,8.45,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00052
+Vikram Bhat,1FM26IS053,B,student053@example.com,5.25,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00053
+Neha Bhat,1FM26IS054,C,student054@example.com,7.10,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00054
+Rohan Bhat,1FM26IS055,A,student055@example.com,8.95,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00055
+Ira Bhat,1FM26IS056,B,student056@example.com,5.75,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00056
+Manav Bhat,1FM26IS057,C,student057@example.com,7.60,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00057
+Priya Bhat,1FM26IS058,A,student058@example.com,9.45,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00058
+Siddharth Bhat,1FM26IS059,B,student059@example.com,6.25,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00059
+Anika Bhat,1FM26IS060,C,student060@example.com,8.10,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00060
+Aarav Desai,1FM26IS061,A,student061@example.com,9.95,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00061
+Aditi Desai,1FM26IS062,B,student062@example.com,6.75,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00062
+Aditya Desai,1FM26IS063,C,student063@example.com,8.60,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00063
+Ananya Desai,1FM26IS064,A,student064@example.com,5.40,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00064
+Arjun Desai,1FM26IS065,B,student065@example.com,7.25,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00065
+Bhavana Desai,1FM26IS066,C,student066@example.com,9.10,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00066
+Charan Desai,1FM26IS067,A,student067@example.com,5.90,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00067
+Deepa Desai,1FM26IS068,B,student068@example.com,7.75,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00068
+Diya Desai,1FM26IS069,C,student069@example.com,9.60,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00069
+Ishaan Desai,1FM26IS070,A,student070@example.com,6.40,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00070
+Kavya Desai,1FM26IS071,B,student071@example.com,8.25,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00071
+Kiran Desai,1FM26IS072,C,student072@example.com,5.05,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00072
+Meera Desai,1FM26IS073,A,student073@example.com,6.90,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00073
+Nandini Desai,1FM26IS074,B,student074@example.com,8.75,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00074
+Nikhil Desai,1FM26IS075,C,student075@example.com,5.55,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00075
+Pooja Desai,1FM26IS076,A,student076@example.com,7.40,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00076
+Rahul Desai,1FM26IS077,B,student077@example.com,9.25,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00077
+Riya Desai,1FM26IS078,C,student078@example.com,6.05,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00078
+Sanjay Desai,1FM26IS079,A,student079@example.com,7.90,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00079
+Sneha Desai,1FM26IS080,B,student080@example.com,9.75,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00080
+Tanvi Desai,1FM26IS081,C,student081@example.com,6.55,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00081
+Varun Desai,1FM26IS082,A,student082@example.com,8.40,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00082
+Vikram Desai,1FM26IS083,B,student083@example.com,5.20,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00083
+Neha Desai,1FM26IS084,C,student084@example.com,7.05,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00084
+Rohan Desai,1FM26IS085,A,student085@example.com,8.90,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00085
+Ira Desai,1FM26IS086,B,student086@example.com,5.70,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00086
+Manav Desai,1FM26IS087,C,student087@example.com,7.55,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00087
+Priya Desai,1FM26IS088,A,student088@example.com,9.40,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00088
+Siddharth Desai,1FM26IS089,B,student089@example.com,6.20,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00089
+Anika Desai,1FM26IS090,C,student090@example.com,8.05,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00090
+Aarav Gowda,1FM26IS091,A,student091@example.com,9.90,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00091
+Aditi Gowda,1FM26IS092,B,student092@example.com,6.70,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00092
+Aditya Gowda,1FM26IS093,C,student093@example.com,8.55,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00093
+Ananya Gowda,1FM26IS094,A,student094@example.com,5.35,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00094
+Arjun Gowda,1FM26IS095,B,student095@example.com,7.20,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00095
+Bhavana Gowda,1FM26IS096,C,student096@example.com,9.05,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00096
+Charan Gowda,1FM26IS097,A,student097@example.com,5.85,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00097
+Deepa Gowda,1FM26IS098,B,student098@example.com,7.70,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00098
+Diya Gowda,1FM26IS099,C,student099@example.com,9.55,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00099
+Ishaan Gowda,1FM26IS100,A,student100@example.com,6.35,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00100
+Kavya Gowda,1FM26IS101,B,student101@example.com,8.20,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00101
+Kiran Gowda,1FM26IS102,C,student102@example.com,5.00,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00102
+Meera Gowda,1FM26IS103,A,student103@example.com,6.85,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00103
+Nandini Gowda,1FM26IS104,B,student104@example.com,8.70,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00104
+Nikhil Gowda,1FM26IS105,C,student105@example.com,5.50,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00105
+Pooja Gowda,1FM26IS106,A,student106@example.com,7.35,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00106
+Rahul Gowda,1FM26IS107,B,student107@example.com,9.20,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00107
+Riya Gowda,1FM26IS108,C,student108@example.com,6.00,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00108
+Sanjay Gowda,1FM26IS109,A,student109@example.com,7.85,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00109
+Sneha Gowda,1FM26IS110,B,student110@example.com,9.70,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00110
+Tanvi Gowda,1FM26IS111,C,student111@example.com,6.50,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00111
+Varun Gowda,1FM26IS112,A,student112@example.com,8.35,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00112
+Vikram Gowda,1FM26IS113,B,student113@example.com,5.15,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00113
+Neha Gowda,1FM26IS114,C,student114@example.com,7.00,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00114
+Rohan Gowda,1FM26IS115,A,student115@example.com,8.85,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00115
+Ira Gowda,1FM26IS116,B,student116@example.com,5.65,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00116
+Manav Gowda,1FM26IS117,C,student117@example.com,7.50,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00117
+Priya Gowda,1FM26IS118,A,student118@example.com,9.35,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00118
+Siddharth Gowda,1FM26IS119,B,student119@example.com,6.15,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00119
+Anika Gowda,1FM26IS120,C,student120@example.com,8.00,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00120
+Aarav Hegde,1FM26IS121,A,student121@example.com,9.85,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00121
+Aditi Hegde,1FM26IS122,B,student122@example.com,6.65,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00122
+Aditya Hegde,1FM26IS123,C,student123@example.com,8.50,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00123
+Ananya Hegde,1FM26IS124,A,student124@example.com,5.30,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00124
+Arjun Hegde,1FM26IS125,B,student125@example.com,7.15,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00125
+Bhavana Hegde,1FM26IS126,C,student126@example.com,9.00,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00126
+Charan Hegde,1FM26IS127,A,student127@example.com,5.80,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00127
+Deepa Hegde,1FM26IS128,B,student128@example.com,7.65,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00128
+Diya Hegde,1FM26IS129,C,student129@example.com,9.50,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00129
+Ishaan Hegde,1FM26IS130,A,student130@example.com,6.30,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00130
+Kavya Hegde,1FM26IS131,B,student131@example.com,8.15,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00131
+Kiran Hegde,1FM26IS132,C,student132@example.com,10.00,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00132
+Meera Hegde,1FM26IS133,A,student133@example.com,6.80,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00133
+Nandini Hegde,1FM26IS134,B,student134@example.com,8.65,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00134
+Nikhil Hegde,1FM26IS135,C,student135@example.com,5.45,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00135
+Pooja Hegde,1FM26IS136,A,student136@example.com,7.30,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00136
+Rahul Hegde,1FM26IS137,B,student137@example.com,9.15,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00137
+Riya Hegde,1FM26IS138,C,student138@example.com,5.95,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00138
+Sanjay Hegde,1FM26IS139,A,student139@example.com,7.80,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00139
+Sneha Hegde,1FM26IS140,B,student140@example.com,9.65,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00140
+Tanvi Hegde,1FM26IS141,C,student141@example.com,6.45,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00141
+Varun Hegde,1FM26IS142,A,student142@example.com,8.30,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00142
+Vikram Hegde,1FM26IS143,B,student143@example.com,5.10,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00143
+Neha Hegde,1FM26IS144,C,student144@example.com,6.95,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00144
+Rohan Hegde,1FM26IS145,A,student145@example.com,8.80,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00145
+Ira Hegde,1FM26IS146,B,student146@example.com,5.60,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00146
+Manav Hegde,1FM26IS147,C,student147@example.com,7.45,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00147
+Priya Hegde,1FM26IS148,A,student148@example.com,9.30,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00148
+Siddharth Hegde,1FM26IS149,B,student149@example.com,6.10,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00149
+Anika Hegde,1FM26IS150,C,student150@example.com,7.95,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00150
+Aarav Jain,1FM26IS151,A,student151@example.com,9.80,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00151
+Aditi Jain,1FM26IS152,B,student152@example.com,6.60,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00152
+Aditya Jain,1FM26IS153,C,student153@example.com,8.45,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00153
+Ananya Jain,1FM26IS154,A,student154@example.com,5.25,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00154
+Arjun Jain,1FM26IS155,B,student155@example.com,7.10,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00155
+Bhavana Jain,1FM26IS156,C,student156@example.com,8.95,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00156
+Charan Jain,1FM26IS157,A,student157@example.com,5.75,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00157
+Deepa Jain,1FM26IS158,B,student158@example.com,7.60,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00158
+Diya Jain,1FM26IS159,C,student159@example.com,9.45,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00159
+Ishaan Jain,1FM26IS160,A,student160@example.com,6.25,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00160
+Kavya Jain,1FM26IS161,B,student161@example.com,8.10,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00161
+Kiran Jain,1FM26IS162,C,student162@example.com,9.95,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00162
+Meera Jain,1FM26IS163,A,student163@example.com,6.75,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00163
+Nandini Jain,1FM26IS164,B,student164@example.com,8.60,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00164
+Nikhil Jain,1FM26IS165,C,student165@example.com,5.40,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00165
+Pooja Jain,1FM26IS166,A,student166@example.com,7.25,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00166
+Rahul Jain,1FM26IS167,B,student167@example.com,9.10,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00167
+Riya Jain,1FM26IS168,C,student168@example.com,5.90,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00168
+Sanjay Jain,1FM26IS169,A,student169@example.com,7.75,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00169
+Sneha Jain,1FM26IS170,B,student170@example.com,9.60,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00170
+Tanvi Jain,1FM26IS171,C,student171@example.com,6.40,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00171
+Varun Jain,1FM26IS172,A,student172@example.com,8.25,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00172
+Vikram Jain,1FM26IS173,B,student173@example.com,5.05,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00173
+Neha Jain,1FM26IS174,C,student174@example.com,6.90,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00174
+Rohan Jain,1FM26IS175,A,student175@example.com,8.75,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00175
+Ira Jain,1FM26IS176,B,student176@example.com,5.55,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00176
+Manav Jain,1FM26IS177,C,student177@example.com,7.40,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00177
+Priya Jain,1FM26IS178,A,student178@example.com,9.25,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00178
+Siddharth Jain,1FM26IS179,B,student179@example.com,6.05,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00179
+Anika Jain,1FM26IS180,C,student180@example.com,7.90,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00180
+Aarav Kamath,1FM26IS181,A,student181@example.com,9.75,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00181
+Aditi Kamath,1FM26IS182,B,student182@example.com,6.55,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00182
+Aditya Kamath,1FM26IS183,C,student183@example.com,8.40,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00183
+Ananya Kamath,1FM26IS184,A,student184@example.com,5.20,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00184
+Arjun Kamath,1FM26IS185,B,student185@example.com,7.05,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00185
+Bhavana Kamath,1FM26IS186,C,student186@example.com,8.90,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00186
+Charan Kamath,1FM26IS187,A,student187@example.com,5.70,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00187
+Deepa Kamath,1FM26IS188,B,student188@example.com,7.55,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00188
+Diya Kamath,1FM26IS189,C,student189@example.com,9.40,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00189
+Ishaan Kamath,1FM26IS190,A,student190@example.com,6.20,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00190
+Kavya Kamath,1FM26IS191,B,student191@example.com,8.05,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00191
+Kiran Kamath,1FM26IS192,C,student192@example.com,9.90,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00192
+Meera Kamath,1FM26IS193,A,student193@example.com,6.70,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00193
+Nandini Kamath,1FM26IS194,B,student194@example.com,8.55,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00194
+Nikhil Kamath,1FM26IS195,C,student195@example.com,5.35,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00195
+Pooja Kamath,1FM26IS196,A,student196@example.com,7.20,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00196
+Rahul Kamath,1FM26IS197,B,student197@example.com,9.05,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00197
+Riya Kamath,1FM26IS198,C,student198@example.com,5.85,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00198
+Sanjay Kamath,1FM26IS199,A,student199@example.com,7.70,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00199
+Sneha Kamath,1FM26IS200,B,student200@example.com,9.55,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00200
+Tanvi Kamath,1FM26IS201,C,student201@example.com,6.35,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00201
+Varun Kamath,1FM26IS202,A,student202@example.com,8.20,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00202
+Vikram Kamath,1FM26IS203,B,student203@example.com,5.00,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00203
+Neha Kamath,1FM26IS204,C,student204@example.com,6.85,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00204
+Rohan Kamath,1FM26IS205,A,student205@example.com,8.70,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00205
+Ira Kamath,1FM26IS206,B,student206@example.com,5.50,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00206
+Manav Kamath,1FM26IS207,C,student207@example.com,7.35,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00207
+Priya Kamath,1FM26IS208,A,student208@example.com,9.20,Dr. Meera Nair,Dr. Ananya Rao,+91-00000-00208
+Siddharth Kamath,1FM26IS209,B,student209@example.com,6.00,Prof. Kiran Shetty,Dr. Meera Nair,+91-00000-00209
+Anika Kamath,1FM26IS210,C,student210@example.com,7.85,Dr. Ananya Rao,Prof. Kiran Shetty,+91-00000-00210

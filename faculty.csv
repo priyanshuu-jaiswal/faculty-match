@@ -1,4 +1,4 @@
-name,id,subject,capacity
-Dr. Meera Nair,FMF001,Database Management Systems,40
-Prof. Kiran Shetty,FMF002,Operating Systems,30
-Dr. Ananya Rao,FMF003,Computer Networks,30
+name,email_id,subject,designation_in_department,capacity
+Dr. Meera Nair,meera.nair@example.com,Database Management Systems,Associate Professor,40
+Prof. Kiran Shetty,kiran.shetty@example.com,Operating Systems,Professor,30
+Dr. Ananya Rao,ananya.rao@example.com,Computer Networks,Assistant Professor,30

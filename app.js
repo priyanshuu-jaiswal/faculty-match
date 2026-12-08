@@ -39,25 +39,36 @@ function validateInputs(students, faculty, volunteers) {
     if (new Set(ids).size !== ids.length) throw new Error(`${label} IDs must be unique.`);
   };
   unique(students, 'usn', 'Student');
-  unique(faculty, 'id', 'Faculty');
+  unique(faculty, 'email_id', 'Faculty');
   unique(volunteers, 'usn', 'Volunteer');
+  const validEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || ''));
   students.forEach((student, i) => {
     const cgpa = Number(student.cgpa);
     if (!student.name) throw new Error(`Student row ${i + 1} needs a name.`);
     if (!student.section) throw new Error(`Student row ${i + 1} needs a section.`);
+    if (!validEmail(student.email_id)) throw new Error(`Student ${student.usn} needs a valid email_id.`);
+    if (!student.mentor_name) throw new Error(`Student ${student.usn} needs a mentor_name.`);
+    if (!student.placement_mentor_name) throw new Error(`Student ${student.usn} needs a placement_mentor_name.`);
+    const phoneDigits = String(student.phone_number || '').replace(/\D/g, '');
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) throw new Error(`Student ${student.usn} needs a phone_number containing 10 to 15 digits.`);
     if (String(student.cgpa).trim() === '' || !Number.isFinite(cgpa) || cgpa < 0 || cgpa > 10) throw new Error(`Student ${student.usn} needs a CGPA from 0 to 10.`);
     student.cgpa = cgpa;
   });
   faculty.forEach((person, i) => {
     const capacity = Number(person.capacity);
     if (!person.name) throw new Error(`Faculty row ${i + 1} needs a name.`);
+    if (!validEmail(person.email_id)) throw new Error(`Faculty row ${i + 1} needs a valid email_id.`);
     if (!person.subject) throw new Error(`Faculty row ${i + 1} needs a subject.`);
-    if (String(person.capacity).trim() === '' || !Number.isInteger(capacity) || capacity < 0) throw new Error(`Faculty ${person.id} needs a whole-number capacity of 0 or more.`);
+    if (!person.designation_in_department) throw new Error(`Faculty ${person.email_id} needs a designation_in_department.`);
+    if (String(person.capacity).trim() === '' || !Number.isInteger(capacity) || capacity < 0) throw new Error(`Faculty ${person.email_id} needs a whole-number capacity of 0 or more.`);
     person.capacity = capacity;
+    // The faculty email provides a stable tie-breaker because this file has no separate ID column.
+    person.id = person.email_id;
   });
   const studentIds = new Set(students.map(student => student.usn));
   volunteers.forEach((volunteer, i) => {
     if (!volunteer.name) throw new Error(`Volunteer row ${i + 1} needs a name.`);
+    if (!validEmail(volunteer.email_id)) throw new Error(`Volunteer row ${i + 1} needs a valid email_id.`);
     if (!studentIds.has(volunteer.usn)) throw new Error(`Volunteer USN ${volunteer.usn} does not appear in the student file.`);
   });
 }
@@ -67,20 +78,26 @@ function rankByCgpa(a, b) { return b.cgpa - a.cgpa || byId(a, b); }
 
 function calculate(students, faculty, volunteers, settings) {
   validateInputs(students, faculty, volunteers);
-  const excludeCount = Number(settings.excludeCount);
-  const targetCount = Number(settings.targetCount);
-  if (!Number.isInteger(excludeCount) || excludeCount < 0) throw new Error('Top N must be a whole number of 0 or more.');
-  if (!Number.isInteger(targetCount) || targetCount < 0) throw new Error('M must be a whole number of 0 or more.');
+  if (!['cgpa','section_cgpa','keep_sections'].includes(settings.allocationMode)) throw new Error('Choose a valid faculty allocation method.');
+  const excludeValue = Number(settings.excludeValue);
+  const targetValue = Number(settings.targetValue);
+  const excludeUnit = settings.excludeUnit || 'students';
+  const targetUnit = settings.targetUnit || 'students';
+  if (!Number.isFinite(excludeValue) || excludeValue < 0 || !['students','percent'].includes(excludeUnit) || (excludeUnit === 'students' && !Number.isInteger(excludeValue)) || (excludeUnit === 'percent' && excludeValue > 100)) throw new Error('Top N must be a non-negative whole number or a percentage from 0 to 100.');
+  if (!Number.isFinite(targetValue) || targetValue < 0 || !['students','percent'].includes(targetUnit) || (targetUnit === 'students' && !Number.isInteger(targetValue)) || (targetUnit === 'percent' && targetValue > 100)) throw new Error('M must be a non-negative whole number or a percentage from 0 to 100.');
   if (!['include', 'exact'].includes(settings.tieMode)) throw new Error('Choose how to handle CGPA ties.');
 
   const ranked = [...students].sort(rankByCgpa);
   const volunteerIds = new Set(volunteers.map(volunteer => volunteer.usn));
+  const excludeCount = excludeUnit === 'percent' ? Math.ceil(students.length * excludeValue / 100) : excludeValue;
+  const exclusionLabel = excludeUnit === 'percent' ? `top ${excludeValue}% (${excludeCount} ${excludeCount === 1 ? 'student' : 'students'})` : `top ${excludeCount} students`;
   const cutoff = excludeCount > 0 ? ranked[Math.min(excludeCount, ranked.length) - 1]?.cgpa : undefined;
   const excluded = excludeCount === 0 ? [] : ranked.filter((student, index) =>
     index < excludeCount || (settings.tieMode === 'include' && student.cgpa === cutoff)
-  ).map(student => ({...student, volunteer:volunteerIds.has(student.usn), reason:`Excluded from participation: top ${excludeCount} department-wide by CGPA${settings.tieMode === 'include' && student.cgpa === cutoff && ranked.indexOf(student) >= excludeCount ? ', tied at the cutoff' : ''}.`}));
+  ).map(student => ({...student, volunteer:volunteerIds.has(student.usn), reason:`Excluded from participation: ${exclusionLabel} department-wide by CGPA${settings.tieMode === 'include' && student.cgpa === cutoff && ranked.indexOf(student) >= excludeCount ? ', tied at the cutoff' : ''}.`}));
   const excludedIds = new Set(excluded.map(student => student.usn));
   const eligible = students.filter(student => !excludedIds.has(student.usn));
+  const targetCount = targetUnit === 'percent' ? Math.ceil(eligible.length * targetValue / 100) : targetValue;
   const availableVolunteers = eligible.filter(student => volunteerIds.has(student.usn)).sort(rankByCgpa);
   if (availableVolunteers.length > targetCount) throw new Error(`There are ${availableVolunteers.length} eligible volunteers but M is ${targetCount}. Increase M or reduce the volunteer list.`);
   if (eligible.length < targetCount) throw new Error(`M is ${targetCount}, but only ${eligible.length} students remain after excluding the top N.`);
@@ -139,13 +156,50 @@ function calculate(students, faculty, volunteers, settings) {
         addStudent(target, student);
       }
     }
+  } else if (settings.allocationMode === 'section_cgpa' && selectedSorted.length) {
+    const buckets = [...new Set(selectedSorted.map(student => student.section))].sort().map(section => ({
+      section,
+      students:selectedSorted.filter(student => student.section === section).sort(rankByCgpa)
+    })).sort((a,b) => b.students.length - a.students.length || a.section.localeCompare(b.section));
+    for (const bucket of buckets) {
+      const candidates = availableGroups().sort((a,b) => {
+        const affinity = group => group.sections[bucket.section] ? 0 : group.students.length === 0 ? 1 : 2;
+        return affinity(a) - affinity(b) || (b.faculty.capacity - b.students.length) - (a.faculty.capacity - a.students.length) || a.faculty.id.localeCompare(b.faculty.id);
+      });
+      const sectionGroups = [];
+      let availableCapacity = 0;
+      for (const group of candidates) {
+        sectionGroups.push(group);
+        availableCapacity += group.faculty.capacity - group.students.length;
+        if (availableCapacity >= bucket.students.length) break;
+      }
+      if (availableCapacity < bucket.students.length) throw new Error(`Faculty capacity cannot cover the selected students in section ${bucket.section}.`);
+
+      let unassignedStudents = bucket.students.length;
+      const quotas = sectionGroups.map(group => {
+        const count = Math.min(unassignedStudents, group.faculty.capacity - group.students.length);
+        unassignedStudents -= count;
+        return {group, count, assigned:0};
+      }).filter(item => item.count > 0);
+      // Spread CGPA ranks across the selected groups in proportion to their
+      // available places. This keeps section-focused groups from receiving
+      // only the highest or lowest CGPAs when a section spans faculty.
+      for (let index = 0; index < bucket.students.length; index++) {
+        const target = quotas.filter(item => item.assigned < item.count).sort((a,b) => {
+          const desiredA = ((index + 1) * a.count / bucket.students.length) - a.assigned;
+          const desiredB = ((index + 1) * b.count / bucket.students.length) - b.assigned;
+          return desiredB - desiredA || a.group.faculty.id.localeCompare(b.group.faculty.id);
+        })[0];
+        if (!target) throw new Error(`Faculty capacity cannot cover the selected students in section ${bucket.section}.`);
+        addStudent(target.group, bucket.students[index]);
+        target.assigned++;
+      }
+    }
   } else {
     for (const student of selectedSorted) {
       const candidates = availableGroups();
       if (!candidates.length) throw new Error('Faculty capacity was reached before all M students could be assigned.');
       candidates.sort((a,b) => {
-        if (settings.allocationMode === 'equal') return a.students.length - b.students.length || a.faculty.id.localeCompare(b.faculty.id);
-        if (settings.allocationMode === 'section') return (a.sections[student.section] || 0) - (b.sections[student.section] || 0) || a.students.length - b.students.length || a.faculty.id.localeCompare(b.faculty.id);
         if (settings.allocationMode === 'cgpa') return a.cgpaTotal - b.cgpaTotal || a.students.length - b.students.length || a.faculty.id.localeCompare(b.faculty.id);
         throw new Error('Choose a valid faculty allocation method.');
       });
@@ -157,10 +211,12 @@ function calculate(students, faculty, volunteers, settings) {
     ...student,
     faculty_id:group.faculty.id,
     faculty_name:group.faculty.name,
+    faculty_email_id:group.faculty.email_id,
+    faculty_designation:group.faculty.designation_in_department,
     faculty_subject:group.faculty.subject,
     faculty_capacity:group.faculty.capacity,
-    allocation_reason:settings.allocationMode === 'equal' ? 'Assigned to the currently smallest group.' : settings.allocationMode === 'section' ? `Assigned to balance section ${student.section} representation.` : settings.allocationMode === 'cgpa' ? 'Assigned to the group with the lowest cumulative CGPA.' : `Assigned to a faculty group reserved for section ${student.section}.`,
-    reason:`${student.selection_reason} ${settings.allocationMode === 'equal' ? 'Assigned to the currently smallest group.' : settings.allocationMode === 'section' ? `Assigned to balance section ${student.section} representation.` : settings.allocationMode === 'cgpa' ? 'Assigned to the group with the lowest cumulative CGPA.' : `Assigned to a faculty group reserved for section ${student.section}.`}`
+    allocation_reason:settings.allocationMode === 'cgpa' ? 'Assigned to the group with the lowest cumulative CGPA.' : settings.allocationMode === 'section_cgpa' ? `Grouped primarily with section ${student.section}; CGPA balanced within capacity.` : `Assigned to a faculty group reserved for section ${student.section}.`,
+    reason:`${student.selection_reason} ${settings.allocationMode === 'cgpa' ? 'Assigned to the group with the lowest cumulative CGPA.' : settings.allocationMode === 'section_cgpa' ? `Grouped primarily with section ${student.section}; CGPA balanced within capacity.` : `Assigned to a faculty group reserved for section ${student.section}.`}`
   })));
   const notSelected = eligible.filter(student => !selectedIds.has(student.usn) && !highestRankedOthers.some(chosen => chosen.usn === student.usn)).map(student => ({
     ...student,
@@ -170,9 +226,12 @@ function calculate(students, faculty, volunteers, settings) {
   const groupsResult = groups.map(group => ({
     faculty_id:group.faculty.id,
     faculty_name:group.faculty.name,
+    faculty_email_id:group.faculty.email_id,
+    faculty_designation:group.faculty.designation_in_department,
     faculty_subject:group.faculty.subject,
     capacity:group.faculty.capacity,
     section:group.section || null,
+    dominantSection:Object.entries(group.sections).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || null,
     count:group.students.length,
     averageCgpa:group.students.length ? group.cgpaTotal / group.students.length : null
   }));
@@ -180,10 +239,14 @@ function calculate(students, faculty, volunteers, settings) {
 }
 
 function toCsv(result) {
-  const rows = [['status','name','usn','cgpa','section','volunteer','faculty_name','faculty_id','subject','faculty_capacity','reason']];
-  result.assignments.forEach(s => rows.push(['assigned',s.name,s.usn,s.cgpa,s.section,s.volunteer?'yes':'no',s.faculty_name,s.faculty_id,s.faculty_subject,s.faculty_capacity,s.reason]));
-  result.excluded.forEach(s => rows.push(['excluded',s.name,s.usn,s.cgpa,s.section,s.volunteer?'yes':'no','','','','',s.reason]));
-  result.notSelected.forEach(s => rows.push(['not_selected',s.name,s.usn,s.cgpa,s.section,s.volunteer?'yes':'no','','','','',s.reason]));
+  const rows = [['name','usn','section','email_id','cgpa','mentor_name','placement_mentor_name','phone_number','volunteer','faculty_name','status','reason']];
+  result.assignments.forEach(s => {
+    const method = s.allocation_reason.includes('CGPA balanced') ? 'Section + CGPA' : s.allocation_reason.includes('cumulative CGPA') ? 'CGPA balance' : 'Section grouped';
+    const reason = `${s.volunteer ? 'Volunteer' : 'High CGPA'} · ${method}`;
+    rows.push([s.name,s.usn,s.section,s.email_id,s.cgpa,s.mentor_name,s.placement_mentor_name,s.phone_number,s.volunteer?'yes':'no',s.faculty_name,'assigned',reason]);
+  });
+  result.excluded.forEach(s => rows.push([s.name,s.usn,s.section,s.email_id,s.cgpa,s.mentor_name,s.placement_mentor_name,s.phone_number,s.volunteer?'yes':'no','','excluded','Top N by CGPA']));
+  result.notSelected.forEach(s => rows.push([s.name,s.usn,s.section,s.email_id,s.cgpa,s.mentor_name,s.placement_mentor_name,s.phone_number,s.volunteer?'yes':'no','','not_selected','Outside M selection']));
   return rows.map(row => row.map(value => `"${String(value ?? '').replaceAll('"','""')}"`).join(',')).join('\r\n');
 }
 
@@ -210,7 +273,7 @@ async function loadFile(input, kind) {
   if (file.size > 5 * 1024 * 1024) { showError('Keep each CSV under 5 MB.'); input.value=''; return; }
   try {
     const records = parseCsv(await file.text());
-    const required = kind === 'students' ? ['name','usn','cgpa','section'] : kind === 'faculty' ? ['name','id','subject','capacity'] : ['name','usn'];
+    const required = kind === 'students' ? ['name','usn','section','email_id','cgpa','mentor_name','placement_mentor_name','phone_number'] : kind === 'faculty' ? ['name','email_id','subject','designation_in_department','capacity'] : ['name','usn','email_id'];
     const missing = required.filter(key => !records.headers.includes(key));
     const label = kind === 'students' ? 'student' : kind === 'faculty' ? 'faculty' : 'volunteer';
     if (missing.length) throw new Error(`Missing ${label} column${missing.length>1?'s':''}: ${missing.join(', ')}.`);
@@ -229,6 +292,14 @@ $('#faculty-file').addEventListener('change', event => loadFile(event.target,'fa
 $('#volunteers-file').addEventListener('change', event => loadFile(event.target,'volunteers'));
 $('#exclude-count').addEventListener('input', updatePreview);
 $('#target-count').addEventListener('input', updatePreview);
+function configureUnitInput(inputId, unitId) {
+  const input = $(inputId), unit = $(unitId);
+  input.step = unit.value === 'percent' ? '0.1' : '1';
+  input.max = unit.value === 'percent' ? '100' : '';
+  updatePreview();
+}
+$('#exclude-unit').addEventListener('change', () => configureUnitInput('#exclude-count','#exclude-unit'));
+$('#target-unit').addEventListener('change', () => configureUnitInput('#target-count','#target-unit'));
 $('#allocation-mode').addEventListener('change', updatePreview);
 $('#calculate-button').addEventListener('click', updatePreview);
 document.querySelectorAll('[data-tie]').forEach(button => button.addEventListener('click', () => {
@@ -239,14 +310,13 @@ function updatePreview() {
   $('#student-count').textContent = students.length || '—'; $('#faculty-count').textContent = faculty.length ? faculty.reduce((sum, person) => sum + (Number(person.capacity) || 0), 0) : '—';
   if (!students.length || !faculty.length || !document.querySelector('#volunteers-file-name').textContent.includes(' · ')) { result=null; $('#assigned-count').textContent='—'; $('#group-list').innerHTML=emptyState(); $('#preview-state').textContent='Waiting for all three files'; $('#export-button').disabled=true; $('#audit').hidden=true; return; }
   try {
-    result = calculate(students.map(s=>({...s})),faculty.map(f=>({...f})),volunteers.map(v=>({...v})),{excludeCount:$('#exclude-count').value||0,targetCount:$('#target-count').value||0,tieMode,allocationMode:$('#allocation-mode').value});
+    result = calculate(students.map(s=>({...s})),faculty.map(f=>({...f})),volunteers.map(v=>({...v})),{excludeValue:$('#exclude-count').value||0,excludeUnit:$('#exclude-unit').value,targetValue:$('#target-count').value||0,targetUnit:$('#target-unit').value,tieMode,allocationMode:$('#allocation-mode').value});
     $('#assigned-count').textContent=result.assignments.length; $('#preview-state').textContent=`${result.assignments.length} assigned · ${result.excluded.length} excluded · ${result.volunteerCount} volunteers`;
-    const max = Math.max(1,...result.groups.map(g=>g.count));
-    $('#group-list').innerHTML=result.groups.map(group=>`<div class="faculty-group"><div class="group-head"><span class="faculty-name">${escapeHtml(group.faculty_name)} <span style="color:#9ba69f;font-weight:400">· ${escapeHtml(group.faculty_id)}</span></span><span class="group-count">${group.count} / ${group.capacity} students</span></div><div class="group-meta">${group.section?`Section ${escapeHtml(group.section)} · `:''}${escapeHtml(group.faculty_subject)} · ${group.averageCgpa===null?'No students assigned':`Average CGPA ${group.averageCgpa.toFixed(2)}`}</div><div class="group-meter"><span style="width:${group.capacity?Math.round(group.count/group.capacity*100):0}%"></span></div></div>`).join('') || emptyState();
+    $('#group-list').innerHTML=result.groups.map(group=>`<div class="faculty-group"><div class="group-head"><span class="faculty-name">${escapeHtml(group.faculty_name)} <span style="color:#9ba69f;font-weight:400">· ${escapeHtml(group.faculty_designation || '')}</span></span><span class="group-count">${group.count} / ${group.capacity} students</span></div><div class="group-meta">${group.section?`Section ${escapeHtml(group.section)} · `:$('#allocation-mode').value==='section_cgpa'&&group.dominantSection?`Mostly section ${escapeHtml(group.dominantSection)} · `:''}${escapeHtml(group.faculty_subject)} · ${group.averageCgpa===null?'No students assigned':`Average CGPA ${group.averageCgpa.toFixed(2)}`}</div><div class="group-meter"><span style="width:${group.capacity?Math.round(group.count/group.capacity*100):0}%"></span></div></div>`).join('') || emptyState();
     $('#export-button').disabled=false; $('#audit').hidden=false; renderDecisions();
   } catch(error) { result=null; $('#assigned-count').textContent='—'; $('#group-list').innerHTML=emptyState(); $('#preview-state').textContent='Check file data'; $('#export-button').disabled=true; $('#audit').hidden=true; showError(error.message); }
 }
-function emptyState(){return '<div class="empty-state"><div class="empty-illustration"><span></span><span></span><span></span><i>↗</i></div><b>Your preview will appear here</b><p>Upload both files and choose your allocation rules.</p></div>';}
+function emptyState(){return '<div class="empty-state"><div class="empty-illustration"><span></span><span></span><span></span><i>↗</i></div><b>Your preview will appear here</b><p>Upload all three files and choose your allocation rules.</p></div>';}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function renderDecisions(){
   if(!result)return;
@@ -272,9 +342,9 @@ $('#sort-mode').addEventListener('change',()=>renderDecisions());
 $('#sort-direction').addEventListener('click',()=>{sortDirection=sortDirection==='asc'?'desc':'asc';renderDecisions();});
 $('#export-button').addEventListener('click',()=>{if(!result)return;const blob=new Blob(['\ufeff',toCsv(result)],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='faculty-match-allocation.csv';link.click();URL.revokeObjectURL(url);});
 $('#download-template').addEventListener('click',()=>{
- const entries=[['students-template.csv','name,usn,cgpa,section\nAarav Sharma,1CR24IS133,8.4,A\n'],['faculty-template.csv','name,id,subject,capacity\nDr. Sample Faculty,F001,Database Management Systems,40\n'],['volunteers-template.csv','name,usn\nAarav Sharma,1CR24IS133\n']];
+ const entries=[['students-template.csv','name,usn,section,email_id,cgpa,mentor_name,placement_mentor_name,phone_number\nAarav Sharma,1FM26IS001,A,student001@example.com,8.40,Dr. Meera Nair,Prof. Kiran Shetty,+91-00000-00001\n'],['faculty-template.csv','name,email_id,subject,designation_in_department,capacity\nDr. Meera Nair,faculty001@example.com,Database Management Systems,Associate Professor,40\n'],['volunteers-template.csv','name,usn,email_id\nAarav Sharma,1FM26IS001,student001@example.com\n']];
  entries.forEach(([name,content])=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type:'text/csv'}));link.download=name;link.click();URL.revokeObjectURL(link.href);});
 });
 $('#allocation-mode').addEventListener('change',()=>{
- $('#strategy-hint').textContent={equal:'Keeps group sizes as even as possible, with a stable faculty ID tie-break.',section:'Greedily places each student with the fewest peers from the same section, then the smallest group.',keep_sections:'Keeps each faculty group within one section. A section can use multiple faculty to keep groups near the same size.',cgpa:'Greedily assigns to the group with the lowest cumulative CGPA, then the smallest group.'}[$('#allocation-mode').value];
+ $('#strategy-hint').textContent={keep_sections:'Keeps each faculty group strictly within one section. It can fail if capacities cannot cover each section.',cgpa:'Greedily assigns to the group with the lowest cumulative CGPA, then the smallest group.',section_cgpa:'Groups students mostly with peers from the same section, then balances CGPA across available faculty capacities.'}[$('#allocation-mode').value];
 });
