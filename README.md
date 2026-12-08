@@ -14,6 +14,10 @@ Faculty allocation offers CGPA balancing, a combined mode that prefers to keep g
 
 ## Deploy to Netlify
 
-The site is static and its browser bundle is already built. For a Git-connected Netlify project, publish the repository root with no build command. The three sample CSV files in the repository contain synthetic records and may be publicly downloadable with the site; they are not real personal data. For a manual Netlify Drop deploy, the site itself only needs `index.html`, `styles.css`, and `app.js`.
+This repository is connected to Netlify for continuous deployment. The production site deploys from the `main` branch. After a change is committed and pushed to GitHub, Netlify automatically creates a new deploy; check the Netlify project's **Deploys** page to see whether it succeeded.
 
-To refresh the browser bundle after editing `app.mjs` or `core.mjs`, run `node build-file-site.mjs`. Anyone with the site URL can open the tool; teachers do not need Netlify accounts.
+The site is static and the browser bundle is already built. Netlify's build settings should use the repository root as the base directory, leave the build command blank, and use `.` as the publish directory. No packages or server-side build step are required. If the repository is linked again, choose the existing `priyanshuu-jaiswal/faculty-match` repository and the `main` branch, then confirm those settings.
+
+When changing allocation logic in `core.mjs` or browser interactions in `app.mjs`, rebuild `app.js` from the repository root with `node build-file-site.mjs`. Commit and push the source file and rebuilt `app.js` together so Netlify deploys the updated browser bundle. Run `node --test core.test.mjs` before pushing logic changes. Changes to `index.html`, `styles.css`, or an already-built `app.js` need no separate build command.
+
+Netlify Drop can still be used for a manual deploy, but the Git-connected workflow is the normal way to publish updates. Anyone with the site URL can open this no-sign-in app; teachers do not need Netlify accounts. CSV uploads are processed in the browser and are not sent to the site. The sample CSV files in the repository are synthetic and will be publicly downloadable with the deployed site. Never commit real student or faculty data to GitHub.
